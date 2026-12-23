@@ -8,7 +8,7 @@ const isActive = href === pathname || href === pathname.replace(/\/$/, '');
 ---
 
 <li class="flex items-center">
-	<a href={href} class:list={[className, 'py-4 px-2 hover:text-gray-300 active:text-gray-400 animate']} {...props}>
+	<a href={href} class:list={[className, 'py-4 px-2 hover:text-gray-300 focus:text-gray-300 active:text-gray-400 animate']} {...props}>
 		<slot />
 	</a>
 </li>
