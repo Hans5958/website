@@ -1,6 +1,6 @@
 # Hans5958's Website
 
-[![Deployment status](https://img.shields.io/github/actions/workflow/status/Hans5958/website/deploy.yml?label=deploy&style=flat-square)](https://github.com/Hans5958/website/actions/workflows/deploy.yml)
+[![Deployment status](https://img.shields.io/github/check-suites/Hans5958/website/master?label=deploy&style=flat-square)](https://github.com/Hans5958/website/actions/workflows/deploy.yml)
 [![License](https://img.shields.io/github/license/Hans5958/website?style=flat-square)](LICENSE.md)
 [![Visit the website on hans5958.id](https://img.shields.io/badge/visit-hans5958.id-black?style=flat-square)](https://hans5958.id)
 
