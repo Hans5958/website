@@ -14,33 +14,115 @@ import { Icon } from "astro-icon/components";
 				{ SITE_TITLE }
 			</p>
 		</a>
-		<ul class="flex flex-row justify-end pr-2">
-			<li class="group/pages flex items-center relative">
-				<a class="py-4 px-2 hover:text-gray-200 focus:text-gray-200 active:text-gray-300 animate" href="#">
-					Pages
-					<Icon name="bi:caret-down-fill" class="w-4 h-4 inline align-[-.125rem]" />
-				</a>
-				<ul class="top-12 right-0 mt-2 py-2 bg-white text-black rounded shadow border border-gray-300 hidden group-hover/pages:block min-w-[10rem] absolute">
-					<li class="w-full">
-						<a class="block px-4 py-1 hover:bg-gray-200 focus:bg-gray-200 active:bg-gray-300 w-full" href="/accounts">Accounts</a>
-					</li>
-					<li class="w-full group/other relative">
-						<a class="block px-4 py-1 group-hover/other:bg-gray-200 w-full" href="#">
-							Other
-							<Icon name="bi:caret-down-fill" class="w-4 h-4 inline align-[-.125rem]" />
-						</a>
-						<ul class="top-6 right-2 mt-2 py-2 bg-white text-black rounded shadow border border-gray-300 hidden group-hover/other:block min-w-[10rem] absolute">
-							<li class="w-full">
-								<a class="block px-4 py-1 hover:bg-gray-200 focus:bg-gray-200 active:bg-gray-300 w-full" href="/ccportal">CC Portal</a>
-							</li>
-							<li class="w-full">
-								<a class="block px-4 py-1 hover:bg-gray-200 focus:bg-gray-200 active:bg-gray-300 w-full" href="/osu">osu!</a>
-							</li>
-						</ul>
-					</li>
-				</ul>
-			</li>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-		</ul>
+		<div class="flex items-center pr-2">
+			<ul class="hidden md:flex flex-row justify-end">
+				<li class="group/pages flex items-center relative">
+					<a class="py-4 px-2 hover:text-gray-200 focus:text-gray-200 active:text-gray-300 animate" href="#">
+						Pages
+						<Icon name="bi:caret-down-fill" class="w-4 h-4 inline align-[-.125rem]" />
+					</a>
+					<ul class="top-12 right-0 mt-2 py-2 bg-surface text-ink rounded shadow border border-line hidden group-hover/pages:block group-focus-within/pages:block min-w-[10rem] absolute">
+						<li class="w-full">
+							<a class="block px-4 py-1 hover:bg-surface-active focus:bg-surface-active active:bg-surface-pressed w-full" href="/accounts">Accounts</a>
+						</li>
+						<li class="w-full group/other relative">
+							<a class="block px-4 py-1 group-hover/other:bg-surface-active group-focus-within/other:bg-surface-active w-full" href="#">
+								Other
+								<Icon name="bi:caret-down-fill" class="w-4 h-4 inline align-[-.125rem]" />
+							</a>
+							<ul class="top-6 right-2 mt-2 py-2 bg-surface text-ink rounded shadow border border-line hidden group-hover/other:block group-focus-within/other:block min-w-[10rem] absolute">
+								<li class="w-full">
+									<a class="block px-4 py-1 hover:bg-surface-active focus:bg-surface-active active:bg-surface-pressed w-full" href="/ccportal">CC Portal</a>
+								</li>
+								<li class="w-full">
+									<a class="block px-4 py-1 hover:bg-surface-active focus:bg-surface-active active:bg-surface-pressed w-full" href="/osu">osu!</a>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+				<HeaderLink href="/blog">Blog</HeaderLink>
+			</ul>
+			<button type="button" class="theme-toggle hidden md:block py-4 px-2 cursor-pointer hover:text-gray-200 focus:text-gray-200 active:text-gray-300" aria-label="Toggle dark mode">
+				<Icon name="bi:moon-fill" class="w-4 h-4 dark:hidden" aria-hidden="true" />
+				<Icon name="bi:sun-fill" class="w-4 h-4 hidden dark:inline" aria-hidden="true" />
+			</button>
+			<button id="nav-toggle" type="button" class="md:hidden py-4 px-2 cursor-pointer hover:text-gray-200 focus:text-gray-200 active:text-gray-300" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+				<Icon name="bi:list" class="nav-icon-open w-6 h-6" aria-hidden="true" />
+				<Icon name="bi:x-lg" class="nav-icon-close hidden w-6 h-6" aria-hidden="true" />
+			</button>
+		</div>
 	</nav>
+	<div id="mobile-nav" class="md:hidden hidden border-t border-line bg-surface text-ink">
+		<ul class="flex flex-col">
+			<li>
+				<details class="group/pages">
+					<summary class="flex items-center justify-between px-4 py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:bg-surface-active focus:bg-surface-active">
+						Pages
+						<Icon name="bi:caret-down-fill" class="w-4 h-4 transition-transform group-open/pages:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+					</summary>
+					<ul class="flex flex-col">
+						<li><a class="block pl-8 pr-4 py-3 hover:bg-surface-active focus:bg-surface-active active:bg-surface-pressed" href="/accounts">Accounts</a></li>
+						<li>
+							<details class="group/other">
+								<summary class="flex items-center justify-between pl-8 pr-4 py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:bg-surface-active focus:bg-surface-active">
+									Other
+									<Icon name="bi:caret-down-fill" class="w-4 h-4 transition-transform group-open/other:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+								</summary>
+								<ul class="flex flex-col">
+									<li><a class="block pl-12 pr-4 py-3 hover:bg-surface-active focus:bg-surface-active active:bg-surface-pressed" href="/ccportal">CC Portal</a></li>
+									<li><a class="block pl-12 pr-4 py-3 hover:bg-surface-active focus:bg-surface-active active:bg-surface-pressed" href="/osu">osu!</a></li>
+								</ul>
+							</details>
+						</li>
+					</ul>
+				</details>
+			</li>
+			<li class="border-t border-line"><a class="block px-4 py-3 hover:bg-surface-active focus:bg-surface-active active:bg-surface-pressed" href="/blog">Blog</a></li>
+			<li class="border-t border-line">
+				<button type="button" class="theme-toggle w-full flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-active focus:bg-surface-active active:bg-surface-pressed" aria-label="Toggle dark mode">
+					Theme
+					<span class="flex items-center">
+						<Icon name="bi:moon-fill" class="w-4 h-4 dark:hidden" aria-hidden="true" />
+						<Icon name="bi:sun-fill" class="w-4 h-4 hidden dark:inline" aria-hidden="true" />
+					</span>
+				</button>
+			</li>
+		</ul>
+	</div>
 </div>
+
+<script is:inline>
+	document.querySelectorAll(".theme-toggle").forEach((button) => {
+		button.addEventListener("click", () => {
+			const dark = document.documentElement.classList.toggle("dark");
+			try {
+				localStorage.setItem("theme", dark ? "dark" : "light");
+			} catch {}
+		});
+	});
+
+	const navToggle = document.getElementById("nav-toggle");
+	const mobileNav = document.getElementById("mobile-nav");
+	const navOpenIcon = navToggle?.querySelector(".nav-icon-open");
+	const navCloseIcon = navToggle?.querySelector(".nav-icon-close");
+
+	const setNav = (open) => {
+		if (!navToggle || !mobileNav) return;
+		navToggle.setAttribute("aria-expanded", String(open));
+		mobileNav.classList.toggle("hidden", !open);
+		navOpenIcon?.classList.toggle("hidden", open);
+		navCloseIcon?.classList.toggle("hidden", !open);
+	};
+
+	navToggle?.addEventListener("click", () => setNav(navToggle.getAttribute("aria-expanded") !== "true"));
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape" && navToggle?.getAttribute("aria-expanded") === "true") {
+			setNav(false);
+			navToggle.focus();
+		}
+	});
+	matchMedia("(min-width: 48rem)").addEventListener("change", (event) => {
+		if (event.matches) setNav(false);
+	});
+</script>

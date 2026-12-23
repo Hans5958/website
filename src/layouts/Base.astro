@@ -12,7 +12,7 @@ const { title, description, coverSrc, coverAlt, noAnalytics, ...props } = Astro.
 		<BaseHead title={ title } description={ description } coverAlt={ coverAlt } coverSrc={ coverSrc } noAnalytics={ noAnalytics } />
 	</head>
 
-	<body {...props} >
+	<body {...props}>
 		<slot />
 	</body>
 </html>

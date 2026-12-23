@@ -1,13 +1,14 @@
 ---
 import HeaderInner from '@/components/HeaderInner.astro';
+import Footer from '@/components/Footer.astro';
 import Base from '@/layouts/Base.astro';
 ---
 
-<Base title="404" description="It seems I can't find the page that you're looking for or it's just doesn't exist." class="bg-linear-to-br from-gray-800 to-slate-600 text-white w-screen h-screen flex flex-col">
+<Base title="404" description="It seems I can't find the page that you're looking for or it's just doesn't exist." class="band bg-linear-to-br from-chrome to-slate-600 dark:to-slate-800 text-white w-screen min-h-screen flex flex-col">
 	<header class="w-full">
 		<HeaderInner />
 	</header>
-	<div class="h-full flex flex-col justify-center w-full max-w-[1140px] mx-auto px-4 py-12 relative">
+	<div class="grow flex flex-col justify-center w-full max-w-[1140px] mx-auto px-4 py-12 relative">
 		<h1 class="mb-2">
 			<span class="text-6xl md:text-9xl font-bold">404</span>
 			<span class="ml-2 text-2xl md:text-3xl">Page not found</span>
@@ -16,9 +17,9 @@ import Base from '@/layouts/Base.astro';
 		<p class="mb-4">It seems I can't find the page that you're looking for or it's just doesn't exist.</p>
 
 		<div class="mt-4">
-			<a href="javascript:window.history.back()" class="bg-white text-black border border-gray-300 hover:bg-gray-100 focus:bg-gray-100 active:bg-gray-200 focus:ring focus:ring-blue-500 focus:outline-none active:outline-none active:outline-none p-3 mr-1 rounded font-semibold" role="button">Go back</a>
-			<a href="/" class="bg-white text-black border border-gray-300 hover:bg-gray-100 focus:bg-gray-100 active:bg-gray-200 focus:ring focus:ring-blue-500 focus:outline-none active:outline-none active:outline-none p-3 rounded font-semibold" role="button">Homepage</a>
+			<a href="javascript:window.history.back()" class="bg-surface text-ink border border-line hover:bg-surface-hover focus:bg-surface-hover active:bg-surface-active focus:ring focus:ring-blue-500 focus:outline-none active:outline-none active:outline-none p-3 mr-1 rounded font-semibold" role="button">Go back</a>
+			<a href="/" class="bg-surface text-ink border border-line hover:bg-surface-hover focus:bg-surface-hover active:bg-surface-active focus:ring focus:ring-blue-500 focus:outline-none active:outline-none active:outline-none p-3 rounded font-semibold" role="button">Homepage</a>
 		</div>
 	</div>
-
+	<Footer />
 </Base>

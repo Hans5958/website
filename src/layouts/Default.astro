@@ -9,7 +9,7 @@ export interface Props extends BaseProps, astroHTML.JSX.Element {}
 let props = Astro.props
 ---
 
-<Base { ...props } class="h-screen flex flex-col justify-between">
+<Base { ...props } class="min-h-screen flex flex-col justify-between">
 	<Header />
 	<main id="content" class="grow">
 		<slot />
